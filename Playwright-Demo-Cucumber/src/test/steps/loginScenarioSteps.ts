@@ -1,13 +1,20 @@
-import { Given, When, Then } from  "@cucumber/cucumber";
+import { Given, When, Then, BeforeAll,Before,AfterAll } from  "@cucumber/cucumber";
 import {chromium, Page, Browser} from "@playwright/test";
 
-let page: Page;
-let browser: Browser;
+let page: Page
+let context: any
+let browser:Browser
+let browserContext
 
+Before(async ()=>{
+     browser = await chromium.launch({headless:false});
+     browserContext = await browser.newContext();
+    page = await browser.newPage();
+
+})
 
 Given ('Providing valid url of the app', async function(){
-    browser = await chromium.launch({headless:false});
-    page = await browser.newPage();
+   
     await page.goto("https://www.saucedemo.com/")
    
 })
@@ -23,4 +30,9 @@ Then ('Click on LoginButton of app', async function(){
      await page.locator("#login-button").click();
      await page.close()
     
+})
+
+AfterAll (async function (){
+    await browser.close();
+    console.log("it in after block")
 })
