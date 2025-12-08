@@ -1,14 +1,14 @@
 {
     "default":{
         "paths":[
-            "src/test/features/hooks.feature"
+            "src/test/features/scenarioutline.feature"
            
         ],
         "publishQuite": true,
         "dryRun" :false ,
         "require" :[
             "src/test/steps/*.ts",
-            "src/test/utils/*.ts"
+            "utils/*.ts"
         ],
         "requireModule":[
             "ts-node/register"
