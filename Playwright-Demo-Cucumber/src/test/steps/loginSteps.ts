@@ -13,18 +13,10 @@ Before(async function () {
     browser = await chromium.launch({ headless: false });
     context = await browser.newContext();
     page = await context.newPage();
-    // loginpage = new LoginPage(page);
-   
-    // await loginpage.Goto();
     console.log("Before method")
 })
- 
-
 
 Given ('Providing valid url', async function(){
-    // browser = await chromium.launch({headless:false});
-    // page = await browser.newPage();
-    // const loginPage = new LoginPage(page);
     await page.goto("https://www.saucedemo.com/")
    
 })

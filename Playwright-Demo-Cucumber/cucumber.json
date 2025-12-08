@@ -14,7 +14,11 @@
             "ts-node/register"
         ],
         "format":[
-            "html:cucumber-report.html"
-        ]
+            "progress-bar",
+            "html: test-results/cucumber-report.html",
+            "json: test-results/cucumber-json-report.json"
+        ],
+        "parallel": 2
     }
+    
 }

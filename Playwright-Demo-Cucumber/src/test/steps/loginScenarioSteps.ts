@@ -2,6 +2,7 @@ import { Given, When, Then, BeforeAll,Before,AfterAll } from  "@cucumber/cucumbe
 import { pageFixtures } from "../../../utils/pageFixtures";
 
 
+// Replaces all the page with pageFixtures as it hold Page 
 Given ('Providing valid url of the app', async function(){
    
     await pageFixtures.page.goto("https://www.saucedemo.com/")
